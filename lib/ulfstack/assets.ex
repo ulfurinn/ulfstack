@@ -1,6 +1,7 @@
 defmodule Ulfstack.Assets do
   @moduledoc false
-  # Swaps the esbuild Hex package for a pnpm-managed build script.
+  # Swaps the esbuild Hex package for a pnpm-managed build script, with
+  # Renovate set up to keep the npm and Hex packages current.
 
   alias Igniter.Project.Config
 
@@ -38,6 +39,9 @@ defmodule Ulfstack.Assets do
       "phx.digest"
     ])
     |> copy_files()
+    |> Igniter.create_new_file("renovate.json", File.read!(Ulfstack.template("renovate.json")),
+      on_exists: :skip
+    )
     |> Igniter.rm("priv/static/assets/default.css")
   end
 

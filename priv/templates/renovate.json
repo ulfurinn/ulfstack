@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "postUpdateOptions": [
+    "pnpmDedupe"
+  ],
+  "packageRules": [
+    {
+      "description": "Match pnpm's minimumReleaseAge (assets/pnpm-workspace.yaml), or pnpm refuses the PR's lockfile",
+      "matchManagers": [
+        "npm"
+      ],
+      "minimumReleaseAge": "1 day"
+    },
+    {
+      "description": "Bundle all hex package updates into one PR",
+      "matchManagers": [
+        "mix"
+      ],
+      "groupName": "mix dependencies"
+    }
+  ]
+}

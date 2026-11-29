@@ -16,6 +16,19 @@ cd my_app
 mix setup
 ```
 
+The package isn't on Hex; Igniter can also fetch it from git, optionally
+pinned to a branch, tag or commit after a second `@`:
+
+```sh
+--install ulfstack@github:OWNER/ulfstack            # GitHub, over HTTPS
+--install ulfstack@github:OWNER/ulfstack@v0.1.0     # pinned
+--install ulfstack@git:https://example.com/ulfstack.git@main
+```
+
+SSH URLs such as `git@github.com:…` don't work: Igniter splits the spec on
+`@`. For a private GitHub repo, use the HTTPS forms with git credentials
+configured (e.g. `gh auth setup-git`).
+
 Other `phx.new` flags (`--database sqlite3`, `--no-mailer`, …) go into
 `--with-args`. Don't pass `--no-esbuild`: the installer keeps the
 `assets/js/app.js` it generates. The project keeps `ulfstack` as a dev-only

@@ -78,6 +78,7 @@ if Code.ensure_loaded?(Igniter) do
           igniter
           |> Ulfstack.Assets.install(ctx)
           |> Ulfstack.Components.install(ctx)
+          |> Ulfstack.Schema.install(ctx)
           |> Igniter.add_task("cmd", [
             "--cd",
             "assets",

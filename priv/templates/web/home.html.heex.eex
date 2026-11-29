@@ -1,0 +1,4 @@
+<Layouts.app flash={@flash}>
+  <h1><%= @app_title %></h1>
+  <p>Phoenix v{Application.spec(:phoenix, :vsn)}</p>
+</Layouts.app>

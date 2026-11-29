@@ -73,11 +73,27 @@ dependency; drop it from `mix.exs` once installed if you like.
   the dev and test repo config, so the local database is reached as the
   current user. Other credentials are left alone.
 
+**Release and CI**
+
+- Runs `phx.gen.release` for upstream's release module and `rel/overlays`.
+- Adds a multi-stage `Dockerfile` that builds on `hexpm/elixir` Alpine and
+  runs on plain Alpine, pinned to the Elixir and OTP versions running the
+  installer, plus `.dockerignore`.
+- Adds `.github/workflows/test.yaml` (compile with warnings as errors, format
+  check, asset build, tests; with a Postgres service for Postgres projects)
+  and `build.yaml`, which on pushes to `main` runs the tests, builds the image
+  natively on amd64 and arm64 runners, and pushes a multi-platform image to
+  GHCR. Add your deploy job at the end of `build.yaml`.
+- Adds `renovate.json`: Hex updates in one PR, GitHub Action digests pinned,
+  the pnpm lockfile deduped, npm updates held for a day to match pnpm's
+  `minimumReleaseAge`, and Elixir, OTP and Alpine bumped together in the
+  Dockerfile and the test workflow through `# renovate:` annotations.
+
 ## Development
 
 ```sh
 mix test             # unit tests
-scripts/e2e.sh       # generates an app, builds it and runs a generated resource's tests
+scripts/e2e.sh       # generates an app, builds it, runs a generated resource's tests, builds the image
 ```
 
 `scripts/e2e.sh` needs a Postgres server that the current user can reach

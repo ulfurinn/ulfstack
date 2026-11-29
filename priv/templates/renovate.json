@@ -2,12 +2,35 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "customManagers:dockerfileVersions"
   ],
   "postUpdateOptions": [
     "pnpmDedupe"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versions in workflow inputs, annotated with a renovate comment",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: extractVersion=(?<extractVersion>\\S+))?\\s+[\\w-]*version:\\s*[\"']?(?<currentValue>[^\\s\"']+)"
+      ]
+    }
+  ],
   "packageRules": [
+    {
+      "description": "Bump Elixir, OTP and Alpine together across the Dockerfile and workflows; the hexpm/elixir image for a new combination can lag behind",
+      "matchDepNames": [
+        "elixir-lang/elixir",
+        "erlang/otp",
+        "alpine"
+      ],
+      "groupName": "elixir toolchain",
+      "minimumReleaseAge": "3 days"
+    },
     {
       "description": "Match pnpm's minimumReleaseAge (assets/pnpm-workspace.yaml), or pnpm refuses the PR's lockfile",
       "matchManagers": [

@@ -22,14 +22,19 @@
   ],
   "packageRules": [
     {
-      "description": "Bump Elixir, OTP and Alpine together across the Dockerfile and workflows; the hexpm/elixir image for a new combination can lag behind",
+      "description": "Bump Elixir and OTP together across the Dockerfile and the test workflow, as soon as they're released",
       "matchDepNames": [
         "elixir-lang/elixir",
-        "erlang/otp",
+        "erlang/otp"
+      ],
+      "groupName": "elixir toolchain"
+    },
+    {
+      "description": "Alpine on its own and later: hexpm/elixir images for a new Alpine release can take days to appear, and the image check fails the PR until they do",
+      "matchDepNames": [
         "alpine"
       ],
-      "groupName": "elixir toolchain",
-      "minimumReleaseAge": "3 days"
+      "minimumReleaseAge": "7 days"
     },
     {
       "description": "Match pnpm's minimumReleaseAge (assets/pnpm-workspace.yaml), or pnpm refuses the PR's lockfile",

@@ -85,11 +85,16 @@ dependency; drop it from `mix.exs` once installed if you like.
   check, asset build, tests; with a Postgres service for Postgres projects)
   and `build.yaml`, which on pushes to `main` runs the tests, builds the image
   natively on amd64 and arm64 runners, and pushes a multi-platform image to
-  GHCR. Add your deploy job at the end of `build.yaml`.
+  GHCR. Add your deploy job at the end of `build.yaml`. `image.yaml` builds
+  the image (without pushing) on pull requests that touch the Dockerfile,
+  lockfiles or `rel/`, so a bump that doesn't build fails its PR instead of
+  `main`.
 - Adds `renovate.json`: Hex updates in one PR, GitHub Action digests pinned,
   the pnpm lockfile deduped, npm updates held for a day to match pnpm's
-  `minimumReleaseAge`, and Elixir, OTP and Alpine bumped together in the
-  Dockerfile and the test workflow through `# renovate:` annotations.
+  `minimumReleaseAge`, and Elixir and OTP bumped together, as soon as they're
+  released, in the Dockerfile and the test workflow through `# renovate:`
+  annotations. Alpine updates come separately and a week late, because
+  `hexpm/elixir` images for a new Alpine release take a while to appear.
 
 ## Development
 

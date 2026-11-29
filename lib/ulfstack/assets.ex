@@ -14,6 +14,7 @@ defmodule Ulfstack.Assets do
     css/utils.scss
     css/base/_index.scss
     css/base/reset.scss
+    css/base/tokens.scss
     css/base/typography.scss
     css/components/_index.scss
     css/components/button.scss

@@ -3,6 +3,10 @@
     display: none;
   }
 
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
   .sr-only {
     position: absolute;
     width: 1px;

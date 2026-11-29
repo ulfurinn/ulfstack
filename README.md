@@ -47,7 +47,12 @@ dependency; drop it from `mix.exs` once installed if you like.
 - Replaces the vendored `assets/vendor/topbar.js` with the `topbar` npm
   package (the same library), so Renovate keeps it current.
 - Adds a starter stylesheet in `assets/css`, built on cascade layers
-  (`reset, base, layout, components, utilities`).
+  (`reset, base, layout, components, utilities`). Its typographic defaults
+  (`base/typography.scss`) follow Stu Robson's
+  [Taming Typography](https://css-tricks.com/taming-typography-modern-css-reset/):
+  a fluid type scale in container units, trimmed half-leading, balanced and
+  pretty wrapping, restrained hyphenation, hanging punctuation, underline and
+  numeral tuning, and real sub/superscript glyphs.
 
 **Components**
 

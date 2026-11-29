@@ -1,3 +1,5 @@
+// Structural reset: box model, margins, media and form controls. Typographic
+// defaults live in typography.scss.
 @layer reset {
   *,
   *::before,
@@ -5,19 +7,18 @@
     box-sizing: border-box;
   }
 
-  /* 2. Remove default margin */
   * {
     margin: 0;
   }
 
-  body {
-    /* 3. Add accessible line-height */
-    line-height: 1.5;
-    /* 4. Improve text rendering */
-    -webkit-font-smoothing: antialiased;
+  html {
+    // Stop mobile browsers inflating text (and reflowing the layout) on
+    // rotation. 100% rather than none, which blocks text zoom in some browsers.
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
-  /* 5. Improve media defaults */
   img,
   picture,
   video,
@@ -27,7 +28,6 @@
     max-width: 100%;
   }
 
-  /* 6. Inherit fonts for form controls */
   input,
   button,
   textarea,
@@ -35,7 +35,6 @@
     font: inherit;
   }
 
-  /* 7. Avoid text overflows */
   p,
   h1,
   h2,
@@ -46,23 +45,6 @@
     overflow-wrap: break-word;
   }
 
-  /* 8. Improve line wrapping */
-  p {
-    text-wrap: pretty;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    text-wrap: balance;
-  }
-
-  /*
-    9. Create a root stacking context
-  */
   #root,
   #__next {
     isolation: isolate;

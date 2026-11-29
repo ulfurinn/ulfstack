@@ -40,6 +40,32 @@ defmodule <%= @web_module %>.Layouts do
     </main>
 
     <.flash_group flash={@flash} />
+    <.connection_status />
+    """
+  end
+
+  @doc """
+  A small, muted notice shown while the LiveView is reconnecting.
+
+  LiveView puts `phx-client-error` (connection lost) or `phx-server-error`
+  (the view crashed and is rejoining) on its container; the stylesheet shows
+  the matching notice only if that lasts past a short grace period, so brief
+  blips go unnoticed.
+
+  ## Examples
+
+      <.connection_status />
+  """
+  def connection_status(assigns) do
+    ~H"""
+    <div class="connection-status client-error" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      {gettext("Reconnecting…")}
+    </div>
+    <div class="connection-status server-error" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      {gettext("Recovering…")}
+    </div>
     """
   end
 
@@ -58,33 +84,6 @@ defmodule <%= @web_module %>.Layouts do
     <div id={@id} class="flash-group" aria-live="polite">
       <.flash kind={:info} flash={@flash} />
       <.flash kind={:error} flash={@flash} />
-      <.flash
-        id="client-error"
-        kind={:error}
-        title={gettext("We can't find the internet")}
-        phx-disconnected={
-          show(".phx-client-error #client-error")
-          |> JS.remove_attribute("hidden", to: ".phx-client-error #client-error")
-        }
-        phx-connected={hide("#client-error") |> JS.set_attribute({"hidden", ""})}
-        hidden
-      >
-        {gettext("Attempting to reconnect")}
-      </.flash>
-
-      <.flash
-        id="server-error"
-        kind={:error}
-        title={gettext("Something went wrong!")}
-        phx-disconnected={
-          show(".phx-server-error #server-error")
-          |> JS.remove_attribute("hidden", to: ".phx-server-error #server-error")
-        }
-        phx-connected={hide("#server-error") |> JS.set_attribute({"hidden", ""})}
-        hidden
-      >
-        {gettext("Attempting to reconnect")}
-      </.flash>
     </div>
     """
   end

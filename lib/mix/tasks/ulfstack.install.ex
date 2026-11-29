@@ -23,6 +23,8 @@ defmodule Mix.Tasks.Ulfstack.Install.Docs do
       generator config and an override of the `phx.gen.schema` template.
     * Drops phx.new's default `postgres`/`postgres` credentials from the dev
       and test repo config, so the database is reached as the current user.
+    * Adds a Dockerfile, GitHub Actions to test and build a multi-platform
+      image, and a Renovate config that keeps their versions current.
 
     The project must be generated with `--no-tailwind` (and without
     `--no-esbuild`, whose `assets/js/app.js` this keeps).

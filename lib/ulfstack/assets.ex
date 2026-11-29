@@ -44,6 +44,34 @@ defmodule Ulfstack.Assets do
       on_exists: :skip
     )
     |> Igniter.rm("priv/static/assets/default.css")
+    |> unvendor_topbar()
+  end
+
+  @app_js "assets/js/app.js"
+  @vendored_topbar_import ~s(import topbar from "../vendor/topbar")
+
+  # phx.new vendors topbar; import it from npm (the same package, kept current
+  # by Renovate) instead. The installer queues `pnpm add topbar`.
+  @doc false
+  def unvendor_topbar(igniter) do
+    igniter = Igniter.include_existing_file(igniter, @app_js)
+
+    app_js =
+      igniter.rewrite |> Rewrite.source!(@app_js) |> Rewrite.Source.get(:content)
+
+    if String.contains?(app_js, @vendored_topbar_import) do
+      igniter
+      |> Igniter.update_file(@app_js, fn source ->
+        Rewrite.Source.update(
+          source,
+          :content,
+          String.replace(app_js, @vendored_topbar_import, ~s(import topbar from "topbar"))
+        )
+      end)
+      |> Igniter.rm("assets/vendor/topbar.js")
+    else
+      igniter
+    end
   end
 
   defp endpoint(ctx), do: Module.concat(ctx.web_module, Endpoint)

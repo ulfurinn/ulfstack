@@ -44,6 +44,8 @@ dependency; drop it from `mix.exs` once installed if you like.
   installer runs `pnpm add` for the latest esbuild, Sass and the plugin.
 - Points the dev watcher and the `assets.setup`, `assets.build` and
   `assets.deploy` aliases at pnpm and the build script.
+- Replaces the vendored `assets/vendor/topbar.js` with the `topbar` npm
+  package (the same library), so Renovate keeps it current.
 - Adds a starter stylesheet in `assets/css`, built on cascade layers
   (`reset, base, layout, components, utilities`).
 

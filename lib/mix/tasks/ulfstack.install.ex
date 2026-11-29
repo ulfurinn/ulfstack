@@ -49,6 +49,7 @@ if Code.ensure_loaded?(Igniter) do
     alias Igniter.Code.Common
     alias Igniter.Project.TaskAliases
 
+    @pnpm_deps ~w(topbar)
     @pnpm_dev_deps ~w(esbuild esbuild-sass-plugin sass)
 
     @impl Igniter.Mix.Task
@@ -85,6 +86,7 @@ if Code.ensure_loaded?(Igniter) do
           |> Ulfstack.Schema.install(ctx)
           |> Ulfstack.Database.install(ctx)
           |> Ulfstack.Release.install(ctx)
+          |> Igniter.add_task("cmd", ["--cd", "assets", "pnpm", "add" | @pnpm_deps])
           |> Igniter.add_task("cmd", [
             "--cd",
             "assets",

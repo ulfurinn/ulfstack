@@ -6,7 +6,7 @@ defmodule Mix.Tasks.Ulfstack.Install.Docs do
   end
 
   def example do
-    "mix igniter.new my_app --with phx.new --with-args=\"--no-tailwind\" --install ulfstack@path:../ulfstack"
+    "mix igniter.new my_app --with phx.new --with-args=\"--no-tailwind\" --install ulfstack@github:ulfurinn/ulfstack"
   end
 
   def long_doc do

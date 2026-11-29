@@ -11,23 +11,16 @@ Needs the `phx_new` and `igniter_new` archives and pnpm.
 
 ```sh
 mix igniter.new my_app --with phx.new --with-args="--no-tailwind" \
-  --install ulfstack@path:$HOME/projects/ulfstack
+  --install ulfstack@github:ulfurinn/ulfstack
 cd my_app
 mix setup
 ```
 
-The package isn't on Hex; Igniter can also fetch it from git, optionally
-pinned to a branch, tag or commit after a second `@`:
-
-```sh
---install ulfstack@github:OWNER/ulfstack            # GitHub, over HTTPS
---install ulfstack@github:OWNER/ulfstack@v0.1.0     # pinned
---install ulfstack@git:https://example.com/ulfstack.git@main
-```
-
-SSH URLs such as `git@github.com:…` don't work: Igniter splits the spec on
-`@`. For a private GitHub repo, use the HTTPS forms with git credentials
-configured (e.g. `gh auth setup-git`).
+The package isn't on Hex; Igniter fetches it from GitHub. To pin a branch,
+tag or commit, add it after a second `@`
+(`ulfstack@github:ulfurinn/ulfstack@<ref>`). To try a local checkout, use
+`ulfstack@path:/path/to/ulfstack`. SSH URLs such as `git@github.com:…` don't
+work: Igniter splits the spec on `@`.
 
 Other `phx.new` flags (`--database sqlite3`, `--no-mailer`, …) go into
 `--with-args`. Don't pass `--no-esbuild`: the installer keeps the

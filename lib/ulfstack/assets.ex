@@ -1,0 +1,71 @@
+defmodule Ulfstack.Assets do
+  @moduledoc false
+  # Swaps the esbuild Hex package for a pnpm-managed build script.
+
+  alias Igniter.Project.Config
+
+  @files ~w(
+    build.mjs
+    package.json
+    pnpm-workspace.yaml
+    css/app.scss
+    css/layers.scss
+    css/utils.scss
+    css/base/_index.scss
+    css/base/reset.scss
+    css/base/typography.scss
+    css/components/_index.scss
+    css/components/button.scss
+    css/components/flash.scss
+    css/components/form.scss
+    css/components/layout.scss
+    css/components/table.scss
+  )
+
+  def install(igniter, ctx) do
+    igniter
+    |> Igniter.Project.Deps.remove_dep(:esbuild)
+    |> Config.remove_application_configuration("config.exs", :esbuild)
+    |> Config.configure("dev.exs", ctx.app, [endpoint(ctx), :watchers], {:code, watchers()})
+    |> Mix.Tasks.Ulfstack.Install.set_alias(:"assets.setup", ["cmd --cd assets pnpm install"])
+    |> Mix.Tasks.Ulfstack.Install.set_alias(:"assets.build", [
+      "compile",
+      "cmd --cd assets node build.mjs"
+    ])
+    |> Mix.Tasks.Ulfstack.Install.set_alias(:"assets.deploy", [
+      "compile",
+      "cmd --cd assets node build.mjs --deploy",
+      "phx.digest"
+    ])
+    |> copy_files()
+    |> Igniter.rm("priv/static/assets/default.css")
+  end
+
+  defp endpoint(ctx), do: Module.concat(ctx.web_module, Endpoint)
+
+  defp watchers do
+    Sourceror.parse_string!("""
+    [
+      node: [
+        "build.mjs",
+        "--watch",
+        cd: Path.expand("../assets", __DIR__),
+        env: %{
+          "NODE_PATH" => Enum.join([Path.expand("../deps", __DIR__), Mix.Project.build_path()], ":")
+        }
+      ]
+    ]
+    """)
+  end
+
+  defp copy_files(igniter) do
+    Enum.reduce(@files, igniter, fn file, igniter ->
+      Igniter.create_new_file(
+        igniter,
+        Path.join("assets", file),
+        File.read!(Ulfstack.template(Path.join("assets", file))),
+        on_exists: :skip
+      )
+    end)
+  end
+end

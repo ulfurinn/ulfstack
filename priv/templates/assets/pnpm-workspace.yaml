@@ -1,0 +1,7 @@
+packages:
+  - "./**"
+allowBuilds:
+  esbuild: true
+  "@parcel/watcher": true
+# pnpm refuses package versions younger than this (in minutes).
+minimumReleaseAge: 1440

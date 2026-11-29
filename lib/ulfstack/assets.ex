@@ -16,6 +16,7 @@ defmodule Ulfstack.Assets do
     css/base/reset.scss
     css/base/tokens.scss
     css/base/typography.scss
+    css/base/flow.scss
     css/components/_index.scss
     css/components/button.scss
     css/components/connection.scss

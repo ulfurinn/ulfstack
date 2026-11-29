@@ -110,3 +110,16 @@ scripts/e2e.sh       # generates an app, builds it, runs a generated resource's 
 
 `scripts/e2e.sh` needs a Postgres server that the current user can reach
 without a password.
+
+## License and credits
+
+MIT; see [LICENSE](LICENSE).
+
+- The core components, layouts and `.dockerignore` templates are adapted from
+  [Phoenix](https://github.com/phoenixframework/phoenix)'s generators
+  (MIT, © Chris McCord), and the `phx.gen.schema` override is derived at
+  install time from the installed Phoenix's own template.
+- `assets/css/base/reset.scss` is adapted from Josh Comeau's
+  [CSS reset](https://www.joshwcomeau.com/css/custom-css-reset/).
+- `assets/css/base/typography.scss` follows Stu Robson's
+  [Taming Typography](https://css-tricks.com/taming-typography-modern-css-reset/).

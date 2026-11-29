@@ -28,6 +28,10 @@ defmodule Ulfstack.Release do
       ".github/workflows/build.yaml",
       File.read!(Ulfstack.template("release/workflows/build.yaml"))
     )
+    |> create(
+      ".github/workflows/image.yaml",
+      File.read!(Ulfstack.template("release/workflows/image.yaml"))
+    )
     # Upstream's release module and rel/overlays (bin/server, bin/migrate).
     |> Igniter.add_task("phx.gen.release")
   end

@@ -21,6 +21,8 @@ defmodule Mix.Tasks.Ulfstack.Install.Docs do
     * Makes UUIDv7 primary keys and microsecond UTC timestamps the default,
       through a `MyApp.Schema` macro, the repo's migration defaults, the
       generator config and an override of the `phx.gen.schema` template.
+    * Drops phx.new's default `postgres`/`postgres` credentials from the dev
+      and test repo config, so the database is reached as the current user.
 
     The project must be generated with `--no-tailwind` (and without
     `--no-esbuild`, whose `assets/js/app.js` this keeps).
@@ -79,6 +81,7 @@ if Code.ensure_loaded?(Igniter) do
           |> Ulfstack.Assets.install(ctx)
           |> Ulfstack.Components.install(ctx)
           |> Ulfstack.Schema.install(ctx)
+          |> Ulfstack.Database.install(ctx)
           |> Igniter.add_task("cmd", [
             "--cd",
             "assets",

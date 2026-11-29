@@ -54,6 +54,12 @@ dependency; drop it from `mix.exs` once installed if you like.
   Phoenix template no longer matches, the installer warns and leaves the
   generator alone.
 
+**Database**
+
+- Drops phx.new's default `username: "postgres", password: "postgres"` from
+  the dev and test repo config, so the local database is reached as the
+  current user. Other credentials are left alone.
+
 ## Development
 
 ```sh

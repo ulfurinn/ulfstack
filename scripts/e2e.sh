@@ -18,9 +18,10 @@ mix igniter.new ulfstack_e2e --with phx.new --with-args="--no-tailwind" \
   --install "ulfstack@path:$ulfstack" --yes
 cd ulfstack_e2e
 
-# Use the local Postgres user instead of phx.new's postgres/postgres.
-sed -i.bak '/username: "postgres",/d; /password: "postgres",/d' config/dev.exs config/test.exs
-rm config/*.bak
+if grep -q 'username: "postgres"' config/dev.exs config/test.exs; then
+  echo "default postgres credentials were not removed" >&2
+  exit 1
+fi
 
 mix compile --warnings-as-errors
 mix assets.build

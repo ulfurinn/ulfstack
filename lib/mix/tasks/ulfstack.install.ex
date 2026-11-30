@@ -17,7 +17,8 @@ defmodule Mix.Tasks.Ulfstack.Install.Docs do
       build script (`assets/build.mjs`) and wires it into the dev watcher and
       the `assets.*` aliases.
     * Replaces the daisyUI-styled core components, layouts and home page with
-      plain markup and a small cascade-layered stylesheet.
+      plain markup and a small cascade-layered stylesheet, and gives the back
+      button of the generated show pages a text.
     * Makes UUIDv7 primary keys and microsecond UTC timestamps the default,
       through a `MyApp.Schema` macro, the repo's migration defaults, the
       generator config and an override of the `phx.gen.schema` template.
@@ -83,6 +84,7 @@ if Code.ensure_loaded?(Igniter) do
           igniter
           |> Ulfstack.Assets.install(ctx)
           |> Ulfstack.Components.install(ctx)
+          |> Ulfstack.Generators.install()
           |> Ulfstack.Schema.install(ctx)
           |> Ulfstack.Database.install(ctx)
           |> Ulfstack.Release.install(ctx)

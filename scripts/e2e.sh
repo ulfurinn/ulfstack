@@ -36,6 +36,10 @@ mix assets.build
 mix phx.gen.live Catalog Product products name:string price:integer
 perl -0pi -e 's|(get "/", PageController, :home\n)|$1    live "/products", ProductLive.Index, :index\n    live "/products/new", ProductLive.Form, :new\n    live "/products/:id", ProductLive.Show, :show\n    live "/products/:id/edit", ProductLive.Form, :edit\n|' \
   lib/ulfstack_e2e_web/router.ex
+if ! grep -q "Back" lib/ulfstack_e2e_web/live/product_live/show.ex; then
+  echo "the back button of the generated show page has no text" >&2
+  exit 1
+fi
 grep -q "use UlfstackE2e.Schema" lib/ulfstack_e2e/catalog/product.ex
 mix test
 MIX_ENV=test mix ecto.drop

@@ -53,6 +53,10 @@ dependency; drop it from `mix.exs` once installed if you like.
   markup and semantic class names. The component API stays the same as
   upstream's, so the `phx.gen.*` generators keep working.
 - Removes the daisyUI fallback `default.css`.
+- Overrides the `phx.gen.live` and `phx.gen.html` show templates so that the
+  back button says "Back". No icon set is bundled, and upstream's button holds
+  only an icon. Built from the installed Phoenix's templates, like the schema
+  override below.
 
 **Schemas**
 
@@ -110,8 +114,8 @@ MIT; see [LICENSE](LICENSE).
 
 - The core components, layouts and `.dockerignore` templates are adapted from
   [Phoenix](https://github.com/phoenixframework/phoenix)'s generators
-  (MIT, © Chris McCord), and the `phx.gen.schema` override is derived at
-  install time from the installed Phoenix's own template.
+  (MIT, © Chris McCord), and the generator overrides are derived at install
+  time from the installed Phoenix's own templates.
 - `assets/css/base/reset.scss` is adapted from Josh Comeau's
   [CSS reset](https://www.joshwcomeau.com/css/custom-css-reset/).
 - `assets/css/base/typography.scss` follows Stu Robson's

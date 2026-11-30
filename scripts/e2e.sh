@@ -24,6 +24,13 @@ if grep -q 'username: "postgres"' config/dev.exs config/test.exs; then
   exit 1
 fi
 
+for file in components/core_components.ex components/layouts.ex controllers/page_html/home.html.heex; do
+  if grep -qE 'daisyUI|navbar|Peace of mind' "lib/ulfstack_e2e_web/$file"; then
+    echo "the stock $file was not replaced" >&2
+    exit 1
+  fi
+done
+
 mix compile --warnings-as-errors
 mix assets.build
 mix phx.gen.live Catalog Product products name:string price:integer
